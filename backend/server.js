@@ -8,9 +8,9 @@ app.use(cors());
 app.use(express.json());
 
 const connection = mysql.createConnection({
-    host: "YOUR_RDS_ENDPOINT",
+    host: "todo.ccnkyk040s4h.us-east-1.rds.amazonaws.com",
     user: "admin",
-    password: "YOUR_PASSWORD",
+    password: "Jaanukanna411",
     database: "todo"
 });
 

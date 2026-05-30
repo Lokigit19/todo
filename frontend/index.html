@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Todo Application</title>
+</head>
+
+<body>
+
+<h1>Todo Application</h1>
+
+<input type="text" id="task" placeholder="Enter Task">
+
+<button onclick="addTask()">
+Add Task
+</button>
+
+<hr>
+
+<ul id="taskList"></ul>
+
+<script>
+
+async function loadTasks() {
+
+    const response =
+    await fetch("http://localhost:5000/tasks");
+
+    const tasks = await response.json();
+
+    let html = "";
+
+    tasks.forEach(task => {
+
+        html += `
+        <li>
+        ${task.task}
+        (${task.status})
+
+        <button onclick="completeTask(${task.id})">
+        Complete
+        </button>
+
+        <button onclick="deleteTask(${task.id})">
+        Delete
+        </button>
+
+        </li>
+        `;
+    });
+
+    document.getElementById("taskList").innerHTML =
+    html;
+}
+
+async function addTask() {
+
+    const task =
+    document.getElementById("task").value;
+
+    await fetch(
+    "http://localhost:5000/tasks",
+    {
+        method: "POST",
+
+        headers: {
+            "Content-Type":
+            "application/json"
+        },
+
+        body: JSON.stringify({
+            task: task
+        })
+    });
+
+    loadTasks();
+}
+
+async function completeTask(id) {
+
+    await fetch(
+    `http://localhost:5000/tasks/${id}`,
+    {
+        method: "PUT"
+    });
+
+    loadTasks();
+}
+
+async function deleteTask(id) {
+
+    await fetch(
+    `http://localhost:5000/tasks/${id}`,
+    {
+        method: "DELETE"
+    });
+
+    loadTasks();
+}
+
+loadTasks();
+
+</script>
+
+</body>
+</html>
